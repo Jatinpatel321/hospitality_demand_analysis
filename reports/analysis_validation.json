@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "checks_passed": 6,
+  "analyses": {
+    "abc_classification": {
+      "rows": 100,
+      "total_completed_revenue": "3854111.10",
+      "class_product_counts": {
+        "A": 34,
+        "B": 30,
+        "C": 36
+      },
+      "class_revenue": {
+        "A": "3089802.62",
+        "B": "580917.83",
+        "C": "183390.65"
+      }
+    },
+    "slow_moving_products": {
+      "rows": 100,
+      "movement_status_counts": {
+        "slow-moving": 28,
+        "regular": 72
+      }
+    },
+    "stockout_inventory_performance": {
+      "products": 100,
+      "observed_days": 36500,
+      "stockout_days": 600,
+      "zero_closing_stock_days": 35,
+      "unmet_demand_units": 1551,
+      "fulfilled_units": 36375,
+      "estimated_demand_units": 37926,
+      "stockout_frequency_pct": "1.6438",
+      "estimated_fill_rate_pct": "95.9105"
+    },
+    "category_monthly_demand": {
+      "rows": 96,
+      "categories": 8,
+      "months_per_category": 12,
+      "completed_units": 36375,
+      "completed_net_revenue": "3854111.10"
+    },
+    "customer_cohort_retention": {
+      "rows": 78,
+      "cohorts": 12,
+      "cohort_customers": 499,
+      "denominator": "distinct first-time completed purchasers in cohort month"
+    },
+    "business_kpis": {
+      "completed_orders": "4874",
+      "cancelled_orders": "126",
+      "cancellation_rate_pct": "2.5200",
+      "completed_customers": "499",
+      "repeat_customers": "459",
+      "repeat_customer_rate_pct": "91.9840",
+      "completed_net_revenue": "3854111.10",
+      "average_order_value": "790.75",
+      "fulfilled_units": "36375",
+      "observed_inventory_days": "36500",
+      "stockout_days": "600",
+      "stockout_frequency_pct": "1.6438",
+      "zero_closing_stock_days": "35",
+      "unmet_demand_units": "1551",
+      "estimated_inventory_fill_rate_pct": "95.9105"
+    }
+  }
+}

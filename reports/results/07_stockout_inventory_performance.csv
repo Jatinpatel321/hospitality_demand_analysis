@@ -1,0 +1,101 @@
+product_id,product_name,category_name,observed_days,stockout_days,stockout_frequency_pct,category_stockout_days,category_observed_days,category_stockout_frequency_pct,zero_closing_stock_days,unmet_demand_units,category_unmet_demand_units,fulfilled_units,estimated_demand_units,estimated_fill_rate_pct,units_received,average_closing_stock
+4,Local Classic Minibar item 004,Minibar,365,16,4.3836,91,4380,2.0776,7,34,212,387,421,91.9240,402,17.4356
+1,Sparkling Gourmet Minibar item 001,Minibar,365,15,4.1096,91,4380,2.0776,7,36,212,356,392,90.8163,376,17.4055
+3,Eco Eco Housekeeping item 003,Housekeeping,365,11,3.0137,73,4380,1.6667,7,29,205,28,57,49.1228,34,6.5973
+29,Sunset Guided Experiences item 029,Experiences,365,11,3.0137,82,4745,1.7281,0,29,205,476,505,94.2574,491,17.5014
+60,Banquet Meeting Events and Meetings item 060,Events and Meetings,365,11,3.0137,74,4380,1.6895,0,28,202,476,504,94.4444,484,17.4137
+39,Laundry Care Housekeeping item 039,Housekeeping,365,10,2.7397,73,4380,1.6667,0,34,205,240,274,87.5912,253,18.6548
+2,Care Laundry Housekeeping item 002,Housekeeping,365,9,2.4658,73,4380,1.6667,7,25,205,216,241,89.6266,236,18.2685
+9,Tasting Tasting Food and Beverage item 009,Food and Beverage,365,9,2.4658,70,4745,1.4752,0,23,187,80,103,77.6699,76,7.0110
+17,Thermal Thermal Spa and Wellness item 017,Spa and Wellness,365,9,2.4658,78,4745,1.6438,0,24,209,385,409,94.1320,394,17.6603
+49,Guided Cultural Experiences item 049,Experiences,365,9,2.4658,82,4745,1.7281,0,25,205,66,91,72.5275,66,6.7233
+61,Meeting Celebration Events and Meetings item 061,Events and Meetings,365,9,2.4658,74,4380,1.6895,0,21,202,76,97,78.3505,70,7.1151
+72,Thermal Aroma Spa and Wellness item 072,Spa and Wellness,365,9,2.4658,78,4745,1.6438,0,21,209,443,464,95.4741,450,17.4493
+100,Seasonal Seasonal Food and Beverage item 100,Food and Beverage,365,9,2.4658,70,4745,1.4752,0,30,187,530,560,94.6429,540,17.3562
+5,Craft Craft Retail and Souvenirs item 005,Retail and Souvenirs,365,8,2.1918,65,4380,1.4840,7,20,171,412,432,95.3704,427,17.7890
+30,Suite Bath Rooms and Comfort item 030,Rooms and Comfort,365,8,2.1918,67,4745,1.4120,0,20,160,60,80,75.0000,59,6.7534
+32,Banquet Meeting Events and Meetings item 032,Events and Meetings,365,8,2.1918,74,4380,1.6895,0,21,202,496,517,95.9381,510,17.1945
+38,Sparkling Seasonal Minibar item 038,Minibar,365,8,2.1918,91,4380,2.0776,0,21,212,405,426,95.0704,413,17.5123
+48,Guided Local Experiences item 048,Experiences,365,8,2.1918,82,4745,1.7281,0,24,205,481,505,95.2475,496,17.4959
+74,Seasonal Local Minibar item 074,Minibar,365,8,2.1918,91,4380,2.0776,0,19,212,375,394,95.1777,381,17.8356
+88,Garden Bath Rooms and Comfort item 088,Rooms and Comfort,365,8,2.1918,67,4745,1.4120,0,23,160,51,74,68.9189,46,6.8959
+8,Sunset Estate Experiences item 008,Experiences,365,7,1.9178,82,4745,1.7281,0,12,205,509,521,97.6967,516,17.8493
+14,Eco Eco Housekeeping item 014,Housekeeping,365,7,1.9178,73,4380,1.6667,0,20,205,218,238,91.5966,225,18.5041
+19,Botanical Calm Spa and Wellness item 019,Spa and Wellness,365,7,1.9178,78,4745,1.6438,0,18,209,479,497,96.3783,486,17.3288
+25,Cultural Guided Experiences item 025,Experiences,365,7,1.9178,82,4745,1.7281,0,16,205,389,405,96.0494,394,17.8658
+40,Banquet Celebration Events and Meetings item 040,Events and Meetings,365,7,1.9178,74,4380,1.6895,0,14,202,429,443,96.8397,436,17.7342
+47,Classic Gourmet Minibar item 047,Minibar,365,7,1.9178,91,4380,2.0776,0,16,212,303,319,94.9843,313,18.1863
+56,Care Laundry Housekeeping item 056,Housekeeping,365,7,1.9178,73,4380,1.6667,0,19,205,227,246,92.2764,234,18.4575
+59,Guided Sunset Experiences item 059,Experiences,365,7,1.9178,82,4745,1.7281,0,19,205,42,61,68.8525,40,6.8384
+62,Local Sparkling Minibar item 062,Minibar,365,7,1.9178,91,4380,2.0776,0,17,212,373,390,95.6410,387,17.9753
+63,Local Craft Retail and Souvenirs item 063,Retail and Souvenirs,365,7,1.9178,65,4380,1.4840,0,20,171,425,445,95.5056,436,17.6712
+78,Cultural Cultural Experiences item 078,Experiences,365,7,1.9178,82,4745,1.7281,0,17,205,46,63,73.0159,48,6.7562
+79,Classic Classic Minibar item 079,Minibar,365,7,1.9178,91,4380,2.0776,0,17,212,386,403,95.7816,392,18.2548
+93,Gourmet Gourmet Minibar item 093,Minibar,365,7,1.9178,91,4380,2.0776,0,16,212,320,336,95.2381,325,18.4164
+6,Meeting Celebration Events and Meetings item 006,Events and Meetings,365,6,1.6438,74,4380,1.6895,0,21,202,430,451,95.3437,444,17.8137
+21,Premium Eco Housekeeping item 021,Housekeeping,365,6,1.6438,73,4380,1.6667,0,13,205,292,305,95.7377,306,18.0904
+22,Linen Suite Rooms and Comfort item 022,Rooms and Comfort,365,6,1.6438,67,4745,1.4120,0,14,160,432,446,96.8610,431,17.8301
+27,Tea Tea Food and Beverage item 027,Food and Beverage,365,6,1.6438,70,4745,1.4752,0,13,187,587,600,97.8333,589,17.0521
+28,Celebration Banquet Events and Meetings item 028,Events and Meetings,365,6,1.6438,74,4380,1.6895,0,20,202,605,625,96.8000,612,17.4822
+37,Heritage Craft Retail and Souvenirs item 037,Retail and Souvenirs,365,6,1.6438,65,4380,1.4840,0,12,171,386,398,96.9849,390,18.2384
+51,Botanical Aroma Spa and Wellness item 051,Spa and Wellness,365,6,1.6438,78,4745,1.6438,0,16,209,378,394,95.9391,389,18.0137
+55,Suite Suite Rooms and Comfort item 055,Rooms and Comfort,365,6,1.6438,67,4745,1.4120,0,11,160,388,399,97.2431,394,17.7452
+64,Garden Suite Rooms and Comfort item 064,Rooms and Comfort,365,6,1.6438,67,4745,1.4120,0,13,160,423,436,97.0183,426,17.7041
+66,Tea Tea Food and Beverage item 066,Food and Beverage,365,6,1.6438,70,4745,1.4752,0,17,187,573,590,97.1186,581,17.3370
+69,Eco Eco Housekeeping item 069,Housekeeping,365,6,1.6438,73,4380,1.6667,0,16,205,177,193,91.7098,192,19.0822
+70,Massage Thermal Spa and Wellness item 070,Spa and Wellness,365,6,1.6438,78,4745,1.6438,0,22,209,66,88,75.0000,63,6.8055
+71,Heritage Keepsake Retail and Souvenirs item 071,Retail and Souvenirs,365,6,1.6438,65,4380,1.4840,0,17,171,51,68,75.0000,47,6.9096
+76,Cultural Guided Experiences item 076,Experiences,365,6,1.6438,82,4745,1.7281,0,13,205,481,494,97.3684,485,17.5452
+80,Heritage Craft Retail and Souvenirs item 080,Retail and Souvenirs,365,6,1.6438,65,4380,1.4840,0,16,171,396,412,96.1165,399,17.9315
+81,Botanical Calm Spa and Wellness item 081,Spa and Wellness,365,6,1.6438,78,4745,1.6438,0,17,209,363,380,95.5263,369,17.7918
+87,Massage Calm Spa and Wellness item 087,Spa and Wellness,365,6,1.6438,78,4745,1.6438,0,18,209,447,465,96.1290,445,17.6603
+90,Botanical Massage Spa and Wellness item 090,Spa and Wellness,365,6,1.6438,78,4745,1.6438,0,13,209,432,445,97.0787,443,17.2356
+92,Linen Garden Rooms and Comfort item 092,Rooms and Comfort,365,6,1.6438,67,4745,1.4120,0,15,160,388,403,96.2779,403,18.1836
+95,Laundry Care Housekeeping item 095,Housekeeping,365,6,1.6438,73,4380,1.6667,0,17,205,34,51,66.6667,26,8.3041
+97,Tasting Breakfast Food and Beverage item 097,Food and Beverage,365,6,1.6438,70,4745,1.4752,0,18,187,553,571,96.8476,561,17.4219
+99,Aroma Massage Spa and Wellness item 099,Spa and Wellness,365,6,1.6438,78,4745,1.6438,0,15,209,422,437,96.5675,425,17.0932
+7,Garden Meeting Events and Meetings item 007,Events and Meetings,365,5,1.3699,74,4380,1.6895,0,14,202,54,68,79.4118,50,7.0685
+11,Celebration Banquet Events and Meetings item 011,Events and Meetings,365,5,1.3699,74,4380,1.6895,0,13,202,488,501,97.4052,497,17.5452
+13,Breakfast Tasting Food and Beverage item 013,Food and Beverage,365,5,1.3699,70,4745,1.4752,0,15,187,565,580,97.4138,578,16.9808
+18,Estate Estate Experiences item 018,Experiences,365,5,1.3699,82,4745,1.7281,0,12,205,432,444,97.2973,440,17.7397
+24,Tea Seasonal Food and Beverage item 024,Food and Beverage,365,5,1.3699,70,4745,1.4752,0,13,187,650,663,98.0392,659,17.2877
+34,Local Local Retail and Souvenirs item 034,Retail and Souvenirs,365,5,1.3699,65,4380,1.4840,0,14,171,316,330,95.7576,320,18.2986
+42,Seasonal Classic Minibar item 042,Minibar,365,5,1.3699,91,4380,2.0776,0,12,212,401,413,97.0944,414,18.1479
+45,Seasonal Breakfast Food and Beverage item 045,Food and Beverage,365,5,1.3699,70,4745,1.4752,0,12,187,519,531,97.7401,530,17.3945
+46,Bath Linen Rooms and Comfort item 046,Rooms and Comfort,365,5,1.3699,67,4745,1.4120,0,11,160,431,442,97.5113,438,17.8384
+50,Heritage Artisan Retail and Souvenirs item 050,Retail and Souvenirs,365,5,1.3699,65,4380,1.4840,0,12,171,352,364,96.7033,365,17.8384
+52,Celebration Meeting Events and Meetings item 052,Events and Meetings,365,5,1.3699,74,4380,1.6895,0,9,202,498,507,98.2249,511,17.3616
+54,Chef Chef Food and Beverage item 054,Food and Beverage,365,5,1.3699,70,4745,1.4752,0,9,187,639,648,98.6111,654,16.9616
+68,Heritage Artisan Retail and Souvenirs item 068,Retail and Souvenirs,365,5,1.3699,65,4380,1.4840,0,13,171,375,388,96.6495,379,18.3616
+77,Seasonal Seasonal Minibar item 077,Minibar,365,5,1.3699,91,4380,2.0776,0,15,212,423,438,96.5753,429,17.6055
+82,Suite Heritage Rooms and Comfort item 082,Rooms and Comfort,365,5,1.3699,67,4745,1.4120,0,12,160,420,432,97.2222,429,17.8219
+83,Suite Bath Rooms and Comfort item 083,Rooms and Comfort,365,5,1.3699,67,4745,1.4120,0,11,160,36,47,76.5957,35,6.7479
+84,Craft Keepsake Retail and Souvenirs item 084,Retail and Souvenirs,365,5,1.3699,65,4380,1.4840,0,18,171,361,379,95.2507,368,18.4685
+85,Celebration AV Events and Meetings item 085,Events and Meetings,365,5,1.3699,74,4380,1.6895,0,17,202,478,495,96.5657,494,17.5397
+94,Thermal Calm Spa and Wellness item 094,Spa and Wellness,365,5,1.3699,78,4745,1.6438,0,15,209,371,386,96.1140,385,18.1699
+10,Celebration Celebration Events and Meetings item 010,Events and Meetings,365,4,1.0959,74,4380,1.6895,0,14,202,484,498,97.1888,492,17.3041
+15,Chef Tea Food and Beverage item 015,Food and Beverage,365,4,1.0959,70,4745,1.4752,0,8,187,584,592,98.6486,591,17.8603
+16,Guided Estate Experiences item 016,Experiences,365,4,1.0959,82,4745,1.7281,0,12,205,79,91,86.8132,72,7.2110
+20,Calm Botanical Spa and Wellness item 020,Spa and Wellness,365,4,1.0959,78,4745,1.6438,0,9,209,485,494,98.1781,489,16.8521
+23,Eco Eco Housekeeping item 023,Housekeeping,365,4,1.0959,73,4380,1.6667,0,8,205,241,249,96.7871,255,18.3205
+31,Laundry Premium Housekeeping item 031,Housekeeping,365,4,1.0959,73,4380,1.6667,0,13,205,245,258,94.9612,259,18.4986
+33,Artisan Craft Retail and Souvenirs item 033,Retail and Souvenirs,365,4,1.0959,65,4380,1.4840,0,10,171,446,456,97.8070,459,17.5205
+35,Calm Aroma Spa and Wellness item 035,Spa and Wellness,365,4,1.0959,78,4745,1.6438,0,9,209,436,445,97.9775,451,17.3479
+43,Massage Thermal Spa and Wellness item 043,Spa and Wellness,365,4,1.0959,78,4745,1.6438,0,12,209,449,461,97.3970,456,17.8986
+57,Gourmet Gourmet Minibar item 057,Minibar,365,4,1.0959,91,4380,2.0776,0,7,212,366,373,98.1233,378,18.0164
+58,Tea Chef Food and Beverage item 058,Food and Beverage,365,4,1.0959,70,4745,1.4752,0,9,187,583,592,98.4797,586,17.2630
+65,Local Craft Retail and Souvenirs item 065,Retail and Souvenirs,365,4,1.0959,65,4380,1.4840,0,10,171,365,375,97.3333,370,18.1452
+67,Seasonal Tasting Food and Beverage item 067,Food and Beverage,365,4,1.0959,70,4745,1.4752,0,12,187,633,645,98.1395,635,17.0384
+73,Cultural Sunset Experiences item 073,Experiences,365,4,1.0959,82,4745,1.7281,0,10,205,383,393,97.4555,386,17.7753
+75,Artisan Keepsake Retail and Souvenirs item 075,Retail and Souvenirs,365,4,1.0959,65,4380,1.4840,0,9,171,422,431,97.9118,436,17.7370
+86,Bath Linen Rooms and Comfort item 086,Rooms and Comfort,365,4,1.0959,67,4745,1.4120,0,12,160,388,400,97.0000,393,17.7123
+96,Guided Estate Experiences item 096,Experiences,365,4,1.0959,82,4745,1.7281,0,10,205,476,486,97.9424,485,17.4904
+12,AV Garden Events and Meetings item 012,Events and Meetings,365,3,0.8219,74,4380,1.6895,0,10,202,49,59,83.0508,46,6.8247
+36,Heritage Suite Rooms and Comfort item 036,Rooms and Comfort,365,3,0.8219,67,4745,1.4120,0,9,160,385,394,97.7157,394,17.8384
+53,Garden Linen Rooms and Comfort item 053,Rooms and Comfort,365,3,0.8219,67,4745,1.4120,0,6,160,329,335,98.2090,340,17.4658
+91,Guided Sunset Experiences item 091,Experiences,365,3,0.8219,82,4745,1.7281,0,6,205,424,430,98.6047,427,17.7753
+26,Classic Sparkling Minibar item 026,Minibar,365,2,0.5479,91,4380,2.0776,0,2,212,304,306,99.3464,312,18.4192
+44,Premium Care Housekeeping item 044,Housekeeping,365,2,0.5479,73,4380,1.6667,0,8,205,263,271,97.0480,275,18.3452
+89,Suite Linen Rooms and Comfort item 089,Rooms and Comfort,365,2,0.5479,67,4745,1.4120,0,3,160,368,371,99.1914,376,17.8575
+98,Seasonal Chef Food and Beverage item 098,Food and Beverage,365,2,0.5479,70,4745,1.4752,0,8,187,651,659,98.7860,662,17.4575
+41,Turn-down Eco Housekeeping item 041,Housekeeping,365,1,0.2740,73,4380,1.6667,0,3,205,239,242,98.7603,244,18.7315

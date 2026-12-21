@@ -1,0 +1,16 @@
+  table_name   | table_type 
+---------------+------------
+ categories    | BASE TABLE
+ customers     | BASE TABLE
+ inventory     | BASE TABLE
+ order_details | BASE TABLE
+ orders        | BASE TABLE
+ products      | BASE TABLE
+(6 rows)
+
+ constraint_type | constraint_count 
+-----------------+------------------
+ FOREIGN KEY     |                5
+ PRIMARY KEY     |                6
+(2 rows)
+

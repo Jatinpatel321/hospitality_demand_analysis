@@ -1,0 +1,46 @@
+BEGIN
+      database      |                                 version                                 
+--------------------+-------------------------------------------------------------------------
+ hospitality_demand | PostgreSQL 18.1 on x86_64-windows, compiled by msvc-19.44.35221, 64-bit
+(1 row)
+
+  table_name   | table_type 
+---------------+------------
+ categories    | BASE TABLE
+ customers     | BASE TABLE
+ inventory     | BASE TABLE
+ order_details | BASE TABLE
+ orders        | BASE TABLE
+ products      | BASE TABLE
+(6 rows)
+
+  table_name   | row_count 
+---------------+-----------
+ categories    |         3
+ customers     |         2
+ inventory     |         4
+ order_details |         3
+ orders        |         2
+ products      |         4
+(6 rows)
+
+ constraint_type | constraint_count 
+-----------------+------------------
+ FOREIGN KEY     |                5
+ PRIMARY KEY     |                6
+(2 rows)
+
+               table_name                
+-----------------------------------------
+ vw_dashboard_dim_category
+ vw_dashboard_dim_customer
+ vw_dashboard_dim_date
+ vw_dashboard_dim_month
+ vw_dashboard_dim_product
+ vw_dashboard_fact_category_monthly
+ vw_dashboard_fact_customer_cohort_month
+ vw_dashboard_fact_inventory_daily
+ vw_dashboard_fact_sales_line
+(9 rows)
+
+COMMIT

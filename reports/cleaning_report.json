@@ -1,0 +1,32 @@
+{
+  "categories": {
+    "input_rows": 8,
+    "output_rows": 8,
+    "normalized_cells": 8
+  },
+  "products": {
+    "input_rows": 100,
+    "output_rows": 100,
+    "normalized_cells": 200
+  },
+  "customers": {
+    "input_rows": 500,
+    "output_rows": 500,
+    "normalized_cells": 500
+  },
+  "orders": {
+    "input_rows": 5000,
+    "output_rows": 5000,
+    "normalized_cells": 5000
+  },
+  "order_details": {
+    "input_rows": 15000,
+    "output_rows": 15000,
+    "normalized_cells": 15000
+  },
+  "inventory": {
+    "input_rows": 36500,
+    "output_rows": 36500,
+    "normalized_cells": 73000
+  }
+}

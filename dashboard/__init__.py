@@ -1,0 +1,1 @@
+"""HospitalityIQ Streamlit dashboard package."""

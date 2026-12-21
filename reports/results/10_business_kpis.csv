@@ -1,0 +1,2 @@
+completed_orders,cancelled_orders,cancellation_rate_pct,completed_customers,repeat_customers,repeat_customer_rate_pct,completed_net_revenue,average_order_value,fulfilled_units,observed_inventory_days,stockout_days,stockout_frequency_pct,zero_closing_stock_days,unmet_demand_units,estimated_inventory_fill_rate_pct
+4874,126,2.5200,499,459,91.9840,3854111.10,790.75,36375,36500,600,1.6438,35,1551,95.9105

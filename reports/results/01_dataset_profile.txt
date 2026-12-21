@@ -1,0 +1,15 @@
+    entity     | rows  | synthetic_rows 
+---------------+-------+----------------
+ categories    |     8 |              8
+ customers     |   500 |            500
+ inventory     | 36500 |          36500
+ order_details | 15000 |          15000
+ orders        |  5000 |           5000
+ products      |   100 |            100
+(6 rows)
+
+ first_order_date | last_order_date | months_covered 
+------------------+-----------------+----------------
+ 2025-01-01       | 2025-12-31      |             12
+(1 row)
+

@@ -1,0 +1,101 @@
+product_id,product_name,category_name,completed_units_sold,active_sales_months,last_completed_sale_date,completed_net_revenue,category_sales_quartile,movement_status
+3,Eco Eco Housekeeping item 003,Housekeeping,28,10,2025-12-29,369.66,1,slow-moving
+95,Laundry Care Housekeeping item 095,Housekeeping,34,8,2025-12-17,255.63,1,slow-moving
+83,Suite Bath Rooms and Comfort item 083,Rooms and Comfort,36,10,2025-11-17,3598.55,1,slow-moving
+59,Guided Sunset Experiences item 059,Experiences,42,7,2025-11-07,4272.11,1,slow-moving
+78,Cultural Cultural Experiences item 078,Experiences,46,11,2025-12-25,1925.83,1,slow-moving
+12,AV Garden Events and Meetings item 012,Events and Meetings,49,10,2025-12-05,13549.63,1,slow-moving
+71,Heritage Keepsake Retail and Souvenirs item 071,Retail and Souvenirs,51,10,2025-12-22,4608.37,1,slow-moving
+88,Garden Bath Rooms and Comfort item 088,Rooms and Comfort,51,11,2025-11-25,2745.17,1,slow-moving
+7,Garden Meeting Events and Meetings item 007,Events and Meetings,54,10,2025-12-11,23953.37,1,slow-moving
+30,Suite Bath Rooms and Comfort item 030,Rooms and Comfort,60,12,2025-12-29,6350.55,1,slow-moving
+49,Guided Cultural Experiences item 049,Experiences,66,9,2025-12-20,5876.19,1,slow-moving
+70,Massage Thermal Spa and Wellness item 070,Spa and Wellness,66,11,2025-12-04,7461.74,1,slow-moving
+61,Meeting Celebration Events and Meetings item 061,Events and Meetings,76,11,2025-12-13,3812.39,1,slow-moving
+16,Guided Estate Experiences item 016,Experiences,79,12,2025-12-18,11816.77,1,slow-moving
+9,Tasting Tasting Food and Beverage item 009,Food and Beverage,80,10,2025-12-30,2772.33,1,slow-moving
+69,Eco Eco Housekeeping item 069,Housekeeping,177,12,2025-12-26,2814.49,1,slow-moving
+47,Classic Gourmet Minibar item 047,Minibar,303,12,2025-12-26,5168.19,1,slow-moving
+26,Classic Sparkling Minibar item 026,Minibar,304,12,2025-12-30,10104.11,1,slow-moving
+34,Local Local Retail and Souvenirs item 034,Retail and Souvenirs,316,12,2025-12-30,14569.43,1,slow-moving
+93,Gourmet Gourmet Minibar item 093,Minibar,320,12,2025-12-30,3619.56,1,slow-moving
+53,Garden Linen Rooms and Comfort item 053,Rooms and Comfort,329,12,2025-12-24,27284.33,1,slow-moving
+50,Heritage Artisan Retail and Souvenirs item 050,Retail and Souvenirs,352,12,2025-12-31,36527.22,1,slow-moving
+81,Botanical Calm Spa and Wellness item 081,Spa and Wellness,363,12,2025-12-31,31157.20,1,slow-moving
+94,Thermal Calm Spa and Wellness item 094,Spa and Wellness,371,12,2025-12-31,110261.37,1,slow-moving
+51,Botanical Aroma Spa and Wellness item 051,Spa and Wellness,378,12,2025-12-31,30371.70,1,slow-moving
+45,Seasonal Breakfast Food and Beverage item 045,Food and Beverage,519,12,2025-12-28,8267.14,1,slow-moving
+100,Seasonal Seasonal Food and Beverage item 100,Food and Beverage,530,12,2025-12-30,25626.95,1,slow-moving
+97,Tasting Breakfast Food and Beverage item 097,Food and Beverage,553,12,2025-12-26,22855.25,1,slow-moving
+2,Care Laundry Housekeeping item 002,Housekeeping,216,12,2025-12-21,6890.01,2,regular
+14,Eco Eco Housekeeping item 014,Housekeeping,218,12,2025-12-29,2895.50,2,regular
+56,Care Laundry Housekeeping item 056,Housekeeping,227,12,2025-12-27,4815.80,2,regular
+41,Turn-down Eco Housekeeping item 041,Housekeeping,239,12,2025-12-29,8435.84,3,regular
+39,Laundry Care Housekeeping item 039,Housekeeping,240,12,2025-12-18,1162.37,3,regular
+23,Eco Eco Housekeeping item 023,Housekeeping,241,12,2025-12-13,2986.30,3,regular
+31,Laundry Premium Housekeeping item 031,Housekeeping,245,12,2025-12-31,2057.48,4,regular
+44,Premium Care Housekeeping item 044,Housekeeping,263,12,2025-12-31,3003.74,4,regular
+21,Premium Eco Housekeeping item 021,Housekeeping,292,12,2025-12-25,11834.33,4,regular
+1,Sparkling Gourmet Minibar item 001,Minibar,356,12,2025-12-30,4214.85,2,regular
+84,Craft Keepsake Retail and Souvenirs item 084,Retail and Souvenirs,361,12,2025-12-30,28821.84,2,regular
+65,Local Craft Retail and Souvenirs item 065,Retail and Souvenirs,365,12,2025-12-31,24012.95,2,regular
+57,Gourmet Gourmet Minibar item 057,Minibar,366,12,2025-12-21,16403.56,2,regular
+89,Suite Linen Rooms and Comfort item 089,Rooms and Comfort,368,12,2025-12-31,80673.44,2,regular
+62,Local Sparkling Minibar item 062,Minibar,373,12,2025-12-25,12146.00,2,regular
+68,Heritage Artisan Retail and Souvenirs item 068,Retail and Souvenirs,375,12,2025-12-27,4356.08,2,regular
+74,Seasonal Local Minibar item 074,Minibar,375,12,2025-12-27,11189.46,3,regular
+73,Cultural Sunset Experiences item 073,Experiences,383,12,2025-12-29,41418.44,2,regular
+17,Thermal Thermal Spa and Wellness item 017,Spa and Wellness,385,12,2025-12-29,117901.53,2,regular
+36,Heritage Suite Rooms and Comfort item 036,Rooms and Comfort,385,12,2025-12-31,13884.02,2,regular
+37,Heritage Craft Retail and Souvenirs item 037,Retail and Souvenirs,386,12,2025-12-27,20324.55,3,regular
+79,Classic Classic Minibar item 079,Minibar,386,12,2025-12-30,5331.08,3,regular
+4,Local Classic Minibar item 004,Minibar,387,12,2025-12-31,3993.97,3,regular
+55,Suite Suite Rooms and Comfort item 055,Rooms and Comfort,388,12,2025-12-31,89181.41,2,regular
+86,Bath Linen Rooms and Comfort item 086,Rooms and Comfort,388,12,2025-12-29,27394.91,3,regular
+92,Linen Garden Rooms and Comfort item 092,Rooms and Comfort,388,12,2025-12-25,75154.87,3,regular
+25,Cultural Guided Experiences item 025,Experiences,389,12,2025-12-31,29819.25,2,regular
+80,Heritage Craft Retail and Souvenirs item 080,Retail and Souvenirs,396,12,2025-12-28,19277.86,3,regular
+42,Seasonal Classic Minibar item 042,Minibar,401,12,2025-12-26,16099.49,4,regular
+38,Sparkling Seasonal Minibar item 038,Minibar,405,12,2025-12-30,10071.09,4,regular
+5,Craft Craft Retail and Souvenirs item 005,Retail and Souvenirs,412,12,2025-12-30,12157.14,3,regular
+82,Suite Heritage Rooms and Comfort item 082,Rooms and Comfort,420,12,2025-12-30,23574.59,3,regular
+75,Artisan Keepsake Retail and Souvenirs item 075,Retail and Souvenirs,422,12,2025-12-28,8064.77,4,regular
+99,Aroma Massage Spa and Wellness item 099,Spa and Wellness,422,12,2025-12-31,72264.89,2,regular
+64,Garden Suite Rooms and Comfort item 064,Rooms and Comfort,423,12,2025-12-31,94166.48,4,regular
+77,Seasonal Seasonal Minibar item 077,Minibar,423,12,2025-12-30,2838.44,4,regular
+91,Guided Sunset Experiences item 091,Experiences,424,12,2025-12-29,56409.29,2,regular
+63,Local Craft Retail and Souvenirs item 063,Retail and Souvenirs,425,12,2025-12-27,14448.51,4,regular
+40,Banquet Celebration Events and Meetings item 040,Events and Meetings,429,12,2025-12-31,32904.60,2,regular
+6,Meeting Celebration Events and Meetings item 006,Events and Meetings,430,12,2025-12-29,76553.01,2,regular
+46,Bath Linen Rooms and Comfort item 046,Rooms and Comfort,431,12,2025-12-29,103103.66,4,regular
+18,Estate Estate Experiences item 018,Experiences,432,12,2025-12-24,63836.26,3,regular
+22,Linen Suite Rooms and Comfort item 022,Rooms and Comfort,432,12,2025-12-31,103207.58,4,regular
+90,Botanical Massage Spa and Wellness item 090,Spa and Wellness,432,12,2025-12-29,14669.60,2,regular
+35,Calm Aroma Spa and Wellness item 035,Spa and Wellness,436,12,2025-12-30,26095.58,3,regular
+72,Thermal Aroma Spa and Wellness item 072,Spa and Wellness,443,12,2025-12-26,129462.76,3,regular
+33,Artisan Craft Retail and Souvenirs item 033,Retail and Souvenirs,446,12,2025-12-31,4969.15,4,regular
+87,Massage Calm Spa and Wellness item 087,Spa and Wellness,447,12,2025-12-31,81439.99,3,regular
+43,Massage Thermal Spa and Wellness item 043,Spa and Wellness,449,12,2025-12-29,66952.98,4,regular
+29,Sunset Guided Experiences item 029,Experiences,476,12,2025-12-31,10275.94,3,regular
+60,Banquet Meeting Events and Meetings item 060,Events and Meetings,476,12,2025-12-27,216406.42,2,regular
+96,Guided Estate Experiences item 096,Experiences,476,12,2025-12-30,17999.74,3,regular
+85,Celebration AV Events and Meetings item 085,Events and Meetings,478,12,2025-12-30,204579.05,3,regular
+19,Botanical Calm Spa and Wellness item 019,Spa and Wellness,479,12,2025-12-29,120875.88,4,regular
+48,Guided Local Experiences item 048,Experiences,481,12,2025-12-19,13573.71,4,regular
+76,Cultural Guided Experiences item 076,Experiences,481,12,2025-12-30,67572.93,4,regular
+10,Celebration Celebration Events and Meetings item 010,Events and Meetings,484,12,2025-12-27,47618.06,3,regular
+20,Calm Botanical Spa and Wellness item 020,Spa and Wellness,485,12,2025-12-27,14869.42,4,regular
+11,Celebration Banquet Events and Meetings item 011,Events and Meetings,488,12,2025-12-31,193404.12,3,regular
+32,Banquet Meeting Events and Meetings item 032,Events and Meetings,496,12,2025-12-30,90268.53,4,regular
+52,Celebration Meeting Events and Meetings item 052,Events and Meetings,498,12,2025-12-30,172235.54,4,regular
+8,Sunset Estate Experiences item 008,Experiences,509,12,2025-12-29,46984.73,4,regular
+13,Breakfast Tasting Food and Beverage item 013,Food and Beverage,565,12,2025-12-29,46911.09,2,regular
+66,Tea Tea Food and Beverage item 066,Food and Beverage,573,12,2025-12-31,18563.91,2,regular
+58,Tea Chef Food and Beverage item 058,Food and Beverage,583,12,2025-12-30,21974.05,2,regular
+15,Chef Tea Food and Beverage item 015,Food and Beverage,584,12,2025-12-31,14393.13,3,regular
+27,Tea Tea Food and Beverage item 027,Food and Beverage,587,12,2025-12-31,28927.44,3,regular
+28,Celebration Banquet Events and Meetings item 028,Events and Meetings,605,12,2025-12-30,261492.37,4,regular
+67,Seasonal Tasting Food and Beverage item 067,Food and Beverage,633,12,2025-12-31,16045.96,3,regular
+54,Chef Chef Food and Beverage item 054,Food and Beverage,639,12,2025-12-30,53716.25,4,regular
+24,Tea Seasonal Food and Beverage item 024,Food and Beverage,650,12,2025-12-30,44969.72,4,regular
+98,Seasonal Chef Food and Beverage item 098,Food and Beverage,651,12,2025-12-31,25586.58,4,regular

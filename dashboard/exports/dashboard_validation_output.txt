@@ -1,0 +1,60 @@
+BEGIN
+     check_group     |                  item                   | actual_rows 
+---------------------+-----------------------------------------+-------------
+ dashboard_view_rows | vw_dashboard_dim_category               |           8
+ dashboard_view_rows | vw_dashboard_dim_customer               |         500
+ dashboard_view_rows | vw_dashboard_dim_date                   |         365
+ dashboard_view_rows | vw_dashboard_dim_month                  |          12
+ dashboard_view_rows | vw_dashboard_dim_product                |         100
+ dashboard_view_rows | vw_dashboard_fact_category_monthly      |          96
+ dashboard_view_rows | vw_dashboard_fact_customer_cohort_month |          78
+ dashboard_view_rows | vw_dashboard_fact_inventory_daily       |       36500
+ dashboard_view_rows | vw_dashboard_fact_sales_line            |       15000
+ source_records      | categories                              |           8
+ source_records      | customers                               |         500
+ source_records      | inventory                               |       36500
+ source_records      | order_details                           |       15000
+ source_records      | orders                                  |        5000
+ source_records      | products                                |         100
+(15 rows)
+
+ completed_orders | cancelled_orders | completed_net_revenue | completed_units | completed_customers 
+------------------+------------------+-----------------------+-----------------+---------------------
+             4874 |              126 |            3854111.10 |           36375 |                 499
+(1 row)
+
+ abc_class | product_count | annual_revenue 
+-----------+---------------+----------------
+ A         |            34 |     3089802.62
+ B         |            30 |      580917.83
+ C         |            36 |      183390.65
+(3 rows)
+
+ movement_status | product_count 
+-----------------+---------------
+ regular         |            72
+ slow-moving     |            28
+(2 rows)
+
+ stockout_product_days | zero_closing_stock_observations | unmet_demand_units | fulfilled_units | estimated_demand_units | estimated_fill_rate_pct | stockout_frequency_pct 
+-----------------------+---------------------------------+--------------------+-----------------+------------------------+-------------------------+------------------------
+                   600 |                              35 |               1551 |           36375 |                  37926 |                 95.9105 |                 1.6438
+(1 row)
+
+ category_month_completed_units | category_month_completed_revenue | category_month_rows 
+--------------------------------+----------------------------------+---------------------
+                          36375 |                       3854111.10 |                  96
+(1 row)
+
+ age_1_retained_customers | age_1_eligible_cohort_customers | age_1_weighted_retention_pct 
+--------------------------+---------------------------------+------------------------------
+                      200 |                             494 |                      40.4858
+(1 row)
+
+DO
+ dashboard_sql_validation 
+--------------------------
+ PASS
+(1 row)
+
+COMMIT

@@ -1,0 +1,11 @@
+order_channel,order_status,order_count,completed_revenue
+corporate,cancelled,17,
+corporate,completed,1116,986363.08
+direct,cancelled,53,
+direct,completed,1633,1291048.34
+online_travel_agency,cancelled,18,
+online_travel_agency,completed,655,447877.80
+phone,cancelled,8,
+phone,completed,214,208763.02
+website,cancelled,30,
+website,completed,1256,920058.86

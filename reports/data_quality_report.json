@@ -1,0 +1,24 @@
+{
+  "row_counts": {
+    "categories": 8,
+    "products": 100,
+    "customers": 500,
+    "orders": 5000,
+    "order_details": 15000,
+    "inventory": 36500
+  },
+  "checks": {
+    "primary_keys_unique": true,
+    "synthetic_labels_present": true,
+    "foreign_keys_valid": true,
+    "required_fields_and_measure_ranges": true,
+    "three_distinct_details_per_order": true,
+    "calendar_dates_valid": true,
+    "required_entities_and_behaviours": true,
+    "inventory_complete_and_reconciled": true
+  },
+  "stockout_observations": 600,
+  "zero_stock_observations": 35,
+  "repeat_customers": 462,
+  "revenue_completed_orders": 3854111.1
+}

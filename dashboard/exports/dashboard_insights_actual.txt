@@ -1,0 +1,39 @@
+BEGIN
+    category_name     | completed_units | net_revenue | category_peak_units_month | category_peak_month_units 
+----------------------+-----------------+-------------+---------------------------+---------------------------
+ Rooms and Comfort    |            4099 |   650319.56 | 2025-06-01                |                       455
+ Food and Beverage    |            7147 |   330609.80 | 2025-07-01                |                       849
+ Spa and Wellness     |            5156 |   823784.64 | 2025-07-01                |                       524
+ Experiences          |            4284 |   371781.19 | 2025-07-01                |                       623
+ Events and Meetings  |            4563 |  1336777.09 | 2025-08-01                |                       520
+ Retail and Souvenirs |            4307 |   192137.87 | 2025-07-01                |                       569
+ Housekeeping         |            2420 |    47521.15 | 2025-07-01                |                       297
+ Minibar              |            4399 |   101179.80 | 2025-08-01                |                       581
+(8 rows)
+
+ month_start | completed_units | net_revenue 
+-------------+-----------------+-------------
+ 2025-07-01  |            4273 |   414848.75
+ 2025-08-01  |            4116 |   424237.56
+ 2025-06-01  |            3836 |   392846.80
+(3 rows)
+
+    category_name    |                 product_name                 | stockout_days | unmet_units 
+---------------------+----------------------------------------------+---------------+-------------
+ Minibar             | Local Classic Minibar item 004               |            16 |          34
+ Minibar             | Sparkling Gourmet Minibar item 001           |            15 |          36
+ Housekeeping        | Eco Eco Housekeeping item 003                |            11 |          29
+ Experiences         | Sunset Guided Experiences item 029           |            11 |          29
+ Events and Meetings | Banquet Meeting Events and Meetings item 060 |            11 |          28
+(5 rows)
+
+ product_id |                   product_name                   |    category_name    | annual_completed_revenue | annual_revenue_rank | abc_class | annual_cumulative_revenue_pct 
+------------+--------------------------------------------------+---------------------+--------------------------+---------------------+-----------+-------------------------------
+         28 | Celebration Banquet Events and Meetings item 028 | Events and Meetings |                261492.37 |                   1 | A         |                        6.7848
+         60 | Banquet Meeting Events and Meetings item 060     | Events and Meetings |                216406.42 |                   2 | A         |                       12.3997
+         85 | Celebration AV Events and Meetings item 085      | Events and Meetings |                204579.05 |                   3 | A         |                       17.7078
+         11 | Celebration Banquet Events and Meetings item 011 | Events and Meetings |                193404.12 |                   4 | A         |                       22.7259
+         52 | Celebration Meeting Events and Meetings item 052 | Events and Meetings |                172235.54 |                   5 | A         |                       27.1948
+(5 rows)
+
+COMMIT
