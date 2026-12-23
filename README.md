@@ -165,5 +165,3 @@ Pytest skips live integration when credentials are absent. The Playwright walkth
 [Data dictionary](docs/DATA_DICTIONARY.md) · [ER diagram](docs/ER_DIAGRAM.md) · [SQL guide](sql/analysis/README.md) · [Query results](reports/QUERY_RESULTS_REPORT.md) · [Final project report](reports/FINAL_PROJECT_REPORT.md) · [Migration audit](docs/MIGRATION.md) · [Progress log](PROGRESS.md)
 
 ---
-
-**Jatin Patel** · MaMo TechnoLabs · Demand Queries – Hospitality · Internship submission due 26 December 2026
