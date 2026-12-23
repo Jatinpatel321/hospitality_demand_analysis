@@ -1,70 +1,169 @@
-﻿# HospitalityIQ — Demand & Inventory Intelligence
+<div align="center">
 
-Jatin Patel · MaMo TechnoLabs · Heritage Hotel Group · Submission 26 December 2026
+# HospitalityIQ
+**Demand & Inventory Intelligence**
 
-Synthetic demonstration dataset — not actual hotel performance.
+[Quick start](#quick-start) · [Findings](#findings) · [Dashboard tour](#dashboard-tour) · [Architecture](#architecture) · [Verification](#verification)
 
-Use 2025 sales, customer and product-day observations to prioritize replenishment, review low movement, assess unmet demand and compare observed repeat purchases.
+</div>
 
-## Run on Windows
+HospitalityIQ helps hotel purchasing teams decide which products to prioritize, where demand went unfilled, and how often guests returned. Explore the 2025 Heritage Hotel Group scenario in a browser, then trace each finding to its SQL query and saved results.
 
-Use Python 3.14 and Node 22.17 or compatible newer Node 22. From the repository root, create the environment only if missing.
+> **Synthetic demonstration dataset — not actual hotel performance.** All figures cover January through December 2025.
 
-~~~powershell
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/live-dark.png">
+  <img alt="Executive Overview showing annual revenue, order status, monthly sales and product rankings" src="screenshots/overview.png" width="100%">
+</picture>
+
+## Quick start
+
+**Try the dashboard without PostgreSQL.** The repository includes the synthetic CSVs and verified SQL exports. The project was tested on Windows with Python 3.14 and Node.js 22.17.
+
+```powershell
+git clone https://github.com/Jatinpatel321/hospitality_demand_analysis.git
+cd hospitality_demand_analysis
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 npm.cmd --prefix frontend ci
 .\run_project.ps1
-~~~
+```
 
-Open [the dashboard](http://localhost:5173). The launcher checks existing services and reports process IDs for new ones. Stop those processes after the demo or use Ctrl+C with manual startup. The default API is on port 8000. When Windows reserves it, the launcher uses [port 8800](http://localhost:8800/docs). The API root serves endpoints under /api and Swagger at /docs.
+Open [HospitalityIQ](http://localhost:5173). **Offline demo** is selected on first use. For subsequent launches, run only `.\run_project.ps1` from the project root. The launcher reuses running services and prints the API and Swagger URLs.
 
-Manual startup in two terminals, using the alternate port on this computer. Use 8000 in both places where available.
+**First walkthrough** — Open **Inventory Intelligence** and compare stock-out events with zero closing stock. Filter to one quarter, inspect the product heatmap, then open **SQL Query Explorer** and select query 07 to review the annual calculation.
 
-~~~powershell
+<details>
+<summary><strong>Connect an existing PostgreSQL database</strong></summary>
+
+The live integration was tested with PostgreSQL 18.1. Before starting the backend, copy [`.env.example`](.env.example) to `.env` if you do not already have one. Enter credentials for a read-only role with schema usage and SELECT access. Keep this file local.
+
+| Setting | Expected value |
+|---|---|
+| Host and port | `localhost` · `5432` |
+| Database | `hospitality_demand` |
+| Schema | `hospitality_analytics` |
+| Required objects | [Six project tables](docs/DATA_DICTIONARY.md) and [seven dashboard views](sql/dashboard_views.sql) |
+
+The separate database named `hospitality_analytics` is rejected. Startup leaves the original `public` samples untouched. Avoid running historical schema, import or generation scripts against an existing installation.
+
+Select **Live PostgreSQL** in the header and run **Data Quality → Run Validation**. The browser remembers the source. If the connection fails, the dashboard shows an error and leaves the source selection unchanged.
+
+</details>
+
+<details>
+<summary><strong>Start the services manually or change the API port</strong></summary>
+
+The launcher defaults to port 8000 and falls back to 8800 when Windows reserves 8000. To run manually, use two PowerShell terminals in the repository root. Keep the API port consistent in both commands.
+
+**Terminal 1 · FastAPI**
+
+```powershell
 .\.venv\Scripts\python -m uvicorn backend.app.main:app --reload --port 8800
-~~~
-~~~powershell
+```
+
+**Terminal 2 · Vite**
+
+```powershell
 $env:IQ_PORT = '8800'
-cd frontend
-npm.cmd run dev
-~~~
+npm.cmd --prefix frontend run dev
+```
 
-## Data sources
+Open [Swagger UI](http://localhost:8800/docs) for this configuration. Use Ctrl+C in each terminal to stop the services. The application has no authentication. Keep both services on loopback.
 
-Offline demo is the first-run default. It needs no database. It uses data/raw and reports/results, including the original text profile for query 01. The source selector persists in this browser. A live connection failure displays an error. Switch modes explicitly.
+</details>
 
-For live operation configure the ignored root .env from .env.example before startup. Use a role with SELECT and schema usage only. The existing PostgreSQL 18.1 server on localhost port 5432 must already have hospitality_demand, schema hospitality_analytics and [the seven views](sql/dashboard_views.sql). The separate database named hospitality_analytics is rejected. The original public samples remain separate. No setup DDL, import or generation is part of launch. Do not run the historical schema or import scripts against an existing installation.
+## Findings
 
-## Workflow
+The annual analysis covers **57,108 records**, including 5,000 orders, 15,000 order lines and 36,500 daily inventory observations.
 
-React Router, TypeScript, Tailwind, Motion, Recharts and TanStack Query/Table consume FastAPI through the Vite proxy. The backend reuses pooled SQLAlchemy/Psycopg read-only transactions, a 15-second SQL timeout and Pandas summaries. Tables support search, sorting, paging, CSV and Excel. Heading exports contain the page detail table. Use chart icons for SVG plots and the printer for the current view. Use Refresh after changing data. Offline files should stay fixed during a demo.
+| Business question | Annual result | Interpretation |
+|---|---|---|
+| Which products deserve the closest review? | [34 of 100 products generated 80.17% of net revenue](reports/results/05_abc_classification.csv) | Prioritize availability checks for Class A items. Revenue share alone does not establish profitability. |
+| Where did supply fall short? | [600 stock-out product-days and 1,551 unmet units](reports/results/07_stockout_inventory_performance.csv) | Only 35 observations ended at zero stock. Closing balances alone miss much of the simulated within-day shortage. |
+| Which items moved slowly? | [28 products fell in their category’s lowest sales quartile](reports/results/06_slow_moving_products.csv) | Review seasonality and reorder quantities before changing the assortment. |
+| How quickly did customers return? | [200 of 494 eligible customers returned the next month](reports/results/09_customer_cohort_retention.csv) | Month-one retention was 40.49%. December entrants had no observable following month. |
 
-* Executive Overview shows completed sales and order mix. Use Filters for month, quarter, product, category, class, movement and status. Click category bars to narrow results. Cancellation rate always uses all statuses. Registered customers are a catalog count.
-* ABC Classification uses prior cumulative revenue at 80% and 95% so the crossing product stays in its class. Product Movement uses category-relative bottom quartiles of positive sellers and separate zero sellers. Both retain annual labels under filtering.
-* Inventory Intelligence separates simulated within-day events from empty closing balances. Frequency divides events by product-days. Fill divides fulfilled units by fulfilled plus unmet units.
-* Demand Trends compares monthly units and revenue. Growth requires adjacent full observed months and a positive baseline. Sparse selections omit inactive months. One year cannot establish a forecast.
-* Customer Retention uses the first observed completed purchase of 2025 and keeps full cohorts fixed. Future periods are blank. Weighted retention divides retained customers by eligible customers.
-* Data Quality runs source checks on demand. SQL Query Explorer runs only the ten catalog entries or reads their saved output. Reports and Exports provides allow-listed files. About Project explains the pipeline.
+[Annual KPI export](reports/results/10_business_kpis.csv) · [Business insights](docs/BUSINESS_INSIGHTS.md) · [Full reconciliation](reports/HOSPITALITYIQ_TESTING.md)
 
-## API
+## Dashboard tour
 
-GET /api/health and /api/filters identify the source and catalog. GET /api/dashboard/{page} serves overview, abc, movement, inventory, demand and retention. Use mode=live or mode=offline. Optional query parameters include start, end, product, category, abc, movement and status.
+| Inventory Intelligence | Customer Retention |
+|---|---|
+| [![Monthly stock-out frequency and fill rates](screenshots/inventory.png)](screenshots/inventory.png) | [![Cohort retention by month since acquisition](screenshots/retention.png)](screenshots/retention.png) |
 
-POST /api/data-quality/validate runs checks. GET /api/sql/queries returns the source catalog. POST /api/sql/execute accepts query and mode parameters. GET /api/reports and GET /api/reports/download?file=... serve the library. POST /api/excel accepts a JSON records array. This local demonstration has no authentication. Keep it on loopback.
+[SQL explorer](screenshots/sql.png) · [Dark theme](screenshots/live-dark.png) · [Mobile view](screenshots/mobile.png)
 
-## Evidence
+| Workspace | What to explore |
+|---|---|
+| **Executive Overview** | Compare completed revenue, units, order mix and category rankings. Click a category bar to narrow the selection. |
+| **ABC Classification** | Follow the Pareto curve. Products crossing the 80% or 95% threshold remain in the preceding class. |
+| **Product Movement** | Compare positive sellers within each category. Zero sellers form a separate non-moving group. |
+| **Inventory Intelligence** | Compare stock-out product-days with observed product-days. Fill rate divides fulfilled units by fulfilled plus unmet units. |
+| **Demand Trends** | Switch between revenue and units. Growth requires adjacent full months and a positive baseline. One year cannot establish a forecast. |
+| **Customer Retention** | Track cohorts from the first completed purchase observed in 2025. Weighted rates use eligible customers only. Dashes mark unobservable periods. |
+| **Data Quality** | Run checks for counts, missing values, duplicates, references, prices, quantities and reconciliation. |
+| **SQL Query Explorer** | Inspect ten predefined queries and their business logic. Run them live or review saved outputs offline. |
+| **Reports and Exports** | Download SQL, result files, project reports and documentation. |
+| **About Project** | Review the workflow, entity relationships, scope and limitations. |
 
-[Data dictionary](docs/DATA_DICTIONARY.md) · [ER diagram](docs/ER_DIAGRAM.md) · [Original SQL](sql/analysis/README.md) · [Findings](docs/BUSINESS_INSIGHTS.md) · [Migration](docs/MIGRATION.md) · [Testing](reports/HOSPITALITYIQ_TESTING.md) · [Screenshots](screenshots)
+**Filter scope.** ABC and movement labels stay fixed for the year. Retention keeps the full cohort denominators. Cancellation rate includes both order statuses. Months without sales may be absent from filtered trends.
 
-Class A accounts for 80.1690% of completed revenue across 34 products. Review replenishment for high-contribution items alongside the 600 stock-out days. Only 35 observations ended with zero stock. Month-one retention was 40.4858% among eligible cohorts.
+**Exports.** The page header exports the detail table. Use the table controls to export searched and sorted rows as CSV or Excel. Chart download buttons save SVG plots. Print captures the current view.
 
-~~~powershell
+## Architecture
+
+```mermaid
+flowchart LR
+    DB[(PostgreSQL)] --> SQL[Read-only views and queries]
+    SQL --> API[FastAPI]
+    CSV[CSV datasets and verified exports] --> API
+    API --> UI[React dashboard]
+```
+
+| Layer | Implementation |
+|---|---|
+| [Frontend](frontend/src) | React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query and Table, Recharts and Motion |
+| [Backend](backend/app) | FastAPI, Pydantic, Pandas and OpenPyXL. SQLAlchemy and Psycopg provide pooled read-only transactions with a 15-second SQL timeout. |
+| [Live analytics](sql/analysis) | PostgreSQL views and approved SQL queries for ranking, time series, cohorts and reconciliation |
+| [Offline analytics](data/raw) | Synthetic source files and [verified outputs](reports/results), including the text profile for query 01 |
+
+<details>
+<summary><strong>REST API reference</strong></summary>
+
+Use `mode=offline` or `mode=live` on source-dependent endpoints. The browser sends requests through the Vite proxy. Database credentials stay on the backend.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/health` · `/api/filters` | Source status and product catalog |
+| GET | `/api/dashboard/{page}` | `overview`, `abc`, `movement`, `inventory`, `demand` or `retention` |
+| POST | `/api/data-quality/validate` | Run read-only validation |
+| GET | `/api/sql/queries` | Approved query catalog and source code |
+| POST | `/api/sql/execute` | Execute a catalog entry selected by `query` |
+| GET | `/api/reports` · `/api/reports/download` | List or download approved files by `file` |
+| POST | `/api/excel` | Export a JSON `records` array as an Excel workbook |
+
+Dashboard filters include `start`, `end`, `product`, `category`, `abc`, `movement` and `status` where applicable. See [endpoint definitions](backend/app/main.py) for parameter validation.
+
+</details>
+
+## Verification
+
+The [23 December 2026 test report](reports/HOSPITALITYIQ_TESTING.md) records **16 passing backend tests**, **2 passing frontend tests** and **25 successful validation checks per source**. The production build and Chrome walkthrough also passed.
+
+```powershell
 .\.venv\Scripts\python -m pytest -q
-cd frontend
-npm.cmd test
-npm.cmd run build
-npm.cmd run e2e
-~~~
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run e2e
+```
 
-Browser tests require running services, local Chrome and configured PostgreSQL. Pytest skips live integration without credentials. Historical internship reports and PROGRESS.md describe earlier phases.
+Pytest skips live integration when credentials are absent. The Playwright walkthrough requires both services, local Chrome and configured PostgreSQL.
+
+## Project documentation
+
+[Data dictionary](docs/DATA_DICTIONARY.md) · [ER diagram](docs/ER_DIAGRAM.md) · [SQL guide](sql/analysis/README.md) · [Query results](reports/QUERY_RESULTS_REPORT.md) · [Final project report](reports/FINAL_PROJECT_REPORT.md) · [Migration audit](docs/MIGRATION.md) · [Progress log](PROGRESS.md)
+
+---
+
+**Jatin Patel** · MaMo TechnoLabs · Demand Queries – Hospitality · Internship submission due 26 December 2026
