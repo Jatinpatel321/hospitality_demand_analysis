@@ -5,8 +5,8 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from dashboard.analytics import calculate_kpis, filter_sales, monthly_demand
-from dashboard.filters import DashboardFilters
+from backend.app.analytics import calculate_kpis, filter_sales, monthly_demand
+from backend.app.filters import DashboardFilters
 
 
 @pytest.fixture

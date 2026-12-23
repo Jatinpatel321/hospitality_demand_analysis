@@ -3,7 +3,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from dashboard.app_pages.cohorts import _cohort_columns
+from backend.app.cohorts import _cohort_columns
 
 
 def test_cohort_percent_export_retains_weighted_denominator() -> None:

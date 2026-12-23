@@ -1,0 +1,51 @@
+# Checkpoint backup/pre-iq-react (a245724)
+
+Original paths retired after migration of services to backend/app, SQL to sql, exports to reports and business insights to docs.
+
+- .streamlit/config.toml
+- archive/powerbi_dashboard_2026-12-21/ARCHIVE_NOTICE.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/README.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/documentation/DASHBOARD_ARCHITECTURE.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/documentation/DASHBOARD_TESTING_REPORT.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/documentation/DASHBOARD_USER_GUIDE.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/documentation/DATA_MODEL.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/exports/README.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/powerbi/DAX_Measures.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/powerbi/HospitalityIQ_Theme.json
+- archive/powerbi_dashboard_2026-12-21/dashboard/powerbi/Power_Query_M.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/powerbi/Report_Build_Guide.md
+- archive/powerbi_dashboard_2026-12-21/dashboard/screenshots/README.md
+- dashboard/__init__.py
+- dashboard/analytics.py
+- dashboard/app.py
+- dashboard/app_pages/__init__.py
+- dashboard/app_pages/abc.py
+- dashboard/app_pages/about.py
+- dashboard/app_pages/cohorts.py
+- dashboard/app_pages/demand.py
+- dashboard/app_pages/inventory.py
+- dashboard/app_pages/movement.py
+- dashboard/app_pages/overview.py
+- dashboard/app_pages/quality.py
+- dashboard/app_pages/reports.py
+- dashboard/app_pages/sql_explorer.py
+- dashboard/config.py
+- dashboard/context.py
+- dashboard/data_quality.py
+- dashboard/data_service.py
+- dashboard/database.py
+- dashboard/documentation/ARCHITECTURE.md
+- dashboard/documentation/BUSINESS_INSIGHTS.md
+- dashboard/documentation/DASHBOARD_TESTING_REPORT.md
+- dashboard/documentation/FILE_MIGRATION_AUDIT.md
+- dashboard/documentation/USER_GUIDE.md
+- dashboard/exports/dashboard_database_verification.txt
+- dashboard/exports/dashboard_insights_actual.txt
+- dashboard/exports/dashboard_validation_output.txt
+- dashboard/filters.py
+- dashboard/query_catalog.py
+- dashboard/sql/dashboard_validation.sql
+- dashboard/sql/dashboard_views.sql
+- dashboard/ui.py
+- run_dashboard.ps1
+- tests/test_streamlit_app.py

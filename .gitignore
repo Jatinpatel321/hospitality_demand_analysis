@@ -4,6 +4,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
-data/cleaned/
-.streamlit/secrets.toml
+
+node_modules/
+dist/
+*.log
 .pytest_cache/

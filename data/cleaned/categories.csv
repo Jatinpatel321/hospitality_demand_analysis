@@ -1,0 +1,9 @@
+category_id,category_name,description,is_synthetic
+1,Rooms and Comfort,Synthetic guest-room comfort and amenity demand.,true
+2,Food and Beverage,"Synthetic dining, beverage, and food-service demand.",true
+3,Spa and Wellness,Synthetic spa treatment and wellness demand.,true
+4,Experiences,Synthetic local activity and guest-experience demand.,true
+5,Events and Meetings,"Synthetic meeting, celebration, and event demand.",true
+6,Retail and Souvenirs,Synthetic retail and heritage-souvenir demand.,true
+7,Housekeeping,Synthetic housekeeping and laundry demand.,true
+8,Minibar,Synthetic in-room minibar demand.,true

@@ -1,216 +1,70 @@
-# Demand Queries – Hospitality
+﻿# HospitalityIQ — Demand & Inventory Intelligence
 
-Synthetic hospitality demand analysis project for MaMo TechnoLabs and a
-heritage-hotel-group client scenario. Every generated row and finding is
-synthetic, not a record or result from a real hotel.
+Jatin Patel · MaMo TechnoLabs · Heritage Hotel Group · Submission 26 December 2026
 
-## Project status
+Synthetic demonstration dataset — not actual hotel performance.
 
-The PostgreSQL dataset, six required analytical SQL queries, actual result
-exports, reports, and a modular ten-page Streamlit dashboard are maintained
-in this workspace. See [PROGRESS.md](PROGRESS.md) for milestones and verified
-counts, and [reports/FINAL_PROJECT_REPORT.md](reports/FINAL_PROJECT_REPORT.md)
-for findings and limitations.
+Use 2025 sales, customer and product-day observations to prioritize replenishment, review low movement, assess unmet demand and compare observed repeat purchases.
 
-The active dashboard is a local Python application, not a hosted service.
-It offers two explicit modes:
+## Run on Windows
 
-- **Offline demonstration** (default): reads the synthetic CSVs and saved
-  outputs from earlier PostgreSQL executions. It does not execute SQL.
-- **Live PostgreSQL**: reads approved dashboard views from the existing
-  database. Dashboard transactions are read-only.
+Use Python 3.14 and Node 22.17 or compatible newer Node 22. From the repository root, create the environment only if missing.
 
-The application never silently changes source modes. No public deployment or
-GitHub publication has been performed.
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+npm.cmd --prefix frontend ci
+.\run_project.ps1
+~~~
 
-## Database target and data preservation
+Open [the dashboard](http://localhost:5173). The launcher checks existing services and reports process IDs for new ones. Stop those processes after the demo or use Ctrl+C with manual startup. The default API is on port 8000. When Windows reserves it, the launcher uses [port 8800](http://localhost:8800/docs). The API root serves endpoints under /api and Swagger at /docs.
 
-The verified PostgreSQL 18 primary database is **`hospitality_demand`**.
-Project tables and data are isolated in schema
-**`hospitality_demand.hospitality_analytics`**. The pre-existing sample
-tables in `hospitality_demand.public` remain separate and untouched by this
-dashboard.
+Manual startup in two terminals, using the alternate port on this computer. Use 8000 in both places where available.
 
-A separate database also named `hospitality_analytics` existed from earlier
-setup. It is not the current project target and was not altered or removed.
-Do not delete databases or project data without explicit approval.
+~~~powershell
+.\.venv\Scripts\python -m uvicorn backend.app.main:app --reload --port 8800
+~~~
+~~~powershell
+$env:IQ_PORT = '8800'
+cd frontend
+npm.cmd run dev
+~~~
 
-Live dashboard access requires the existing `vw_dashboard_*` read-only views
-in the project schema. The application does not create, replace, or delete
-database objects.
+## Data sources
 
-## Synthetic dataset
+Offline demo is the first-run default. It needs no database. It uses data/raw and reports/results, including the original text profile for query 01. The source selector persists in this browser. A live connection failure displays an error. Switch modes explicitly.
 
-The Python generator uses fixed seed `20251226` and produces six CSV datasets
-covering 1 January–31 December 2025:
+For live operation configure the ignored root .env from .env.example before startup. Use a role with SELECT and schema usage only. The existing PostgreSQL 18.1 server on localhost port 5432 must already have hospitality_demand, schema hospitality_analytics and [the seven views](sql/dashboard_views.sql). The separate database named hospitality_analytics is rejected. The original public samples remain separate. No setup DDL, import or generation is part of launch. Do not run the historical schema or import scripts against an existing installation.
 
-| Dataset / table | Rows |
-|---|---:|
-| categories | 8 |
-| products | 100 |
-| customers | 500 |
-| orders | 5,000 |
-| order_details | 15,000 |
-| inventory | 36,500 |
+## Workflow
 
-All rows are labeled `is_synthetic = true`. Guest emails use the reserved
-`example.test` domain. See the [data dictionary](docs/DATA_DICTIONARY.md)
-and [dataset quality report](reports/DATA_QUALITY_REPORT.md) for field
-definitions and limitations.
+React Router, TypeScript, Tailwind, Motion, Recharts and TanStack Query/Table consume FastAPI through the Vite proxy. The backend reuses pooled SQLAlchemy/Psycopg read-only transactions, a 15-second SQL timeout and Pandas summaries. Tables support search, sorting, paging, CSV and Excel. Heading exports contain the page detail table. Use chart icons for SVG plots and the printer for the current view. Use Refresh after changing data. Offline files should stay fixed during a demo.
 
-## Dashboard pages
+* Executive Overview shows completed sales and order mix. Use Filters for month, quarter, product, category, class, movement and status. Click category bars to narrow results. Cancellation rate always uses all statuses. Registered customers are a catalog count.
+* ABC Classification uses prior cumulative revenue at 80% and 95% so the crossing product stays in its class. Product Movement uses category-relative bottom quartiles of positive sellers and separate zero sellers. Both retain annual labels under filtering.
+* Inventory Intelligence separates simulated within-day events from empty closing balances. Frequency divides events by product-days. Fill divides fulfilled units by fulfilled plus unmet units.
+* Demand Trends compares monthly units and revenue. Growth requires adjacent full observed months and a positive baseline. Sparse selections omit inactive months. One year cannot establish a forecast.
+* Customer Retention uses the first observed completed purchase of 2025 and keeps full cohorts fixed. Future periods are blank. Weighted retention divides retained customers by eligible customers.
+* Data Quality runs source checks on demand. SQL Query Explorer runs only the ten catalog entries or reads their saved output. Reports and Exports provides allow-listed files. About Project explains the pipeline.
 
-1. **Executive Overview** — selected-period business KPIs, monthly revenue,
-   category contribution, and generated insights.
-2. **ABC Classification** — annual completed-revenue share, cumulative
-   thresholds, and product-level classes.
-3. **Product Movement** — category-relative slow-moving candidates,
-   regular movers, and zero-sale non-moving products.
-4. **Inventory Intelligence** — stock-out events, zero closing stock, unmet
-   demand, fill rate, and product-level risk.
-5. **Demand Trends** — category-month units/revenue and month-over-month
-   changes.
-6. **Customer Cohorts** — first-observed purchase cohorts, retention heatmap,
-   and eligibility-weighted retention.
-7. **Data Quality** — row counts, uniqueness, synthetic labels, references,
-   2025 coverage, cancelled revenue handling, and sales/inventory
-   reconciliation.
-8. **SQL Explorer** — inspect and run only the ten approved analysis SQL
-   scripts; arbitrary SQL input is not supported.
-9. **Reports & Downloads** — project documents, six synthetic input files,
-   SQL files, and actual saved result exports.
-10. **About & Data Guide** — rendered schema diagram, definitions, source
-    modes, provenance, and limitations.
+## API
 
-Global filters appear on applicable sales and inventory pages. Customer
-cohort denominators are not filtered by a daily date range. ABC and movement
-classes are based on the verified full-year outputs and are not recalculated
-from ad hoc page selections. Monthly trend values use the exact date range;
-growth is omitted when either month in the comparison is partial or the
-prior value is zero.
+GET /api/health and /api/filters identify the source and catalog. GET /api/dashboard/{page} serves overview, abc, movement, inventory, demand and retention. Use mode=live or mode=offline. Optional query parameters include start, end, product, category, abc, movement and status.
 
-## Requirements
+POST /api/data-quality/validate runs checks. GET /api/sql/queries returns the source catalog. POST /api/sql/execute accepts query and mode parameters. GET /api/reports and GET /api/reports/download?file=... serve the library. POST /api/excel accepts a JSON records array. This local demonstration has no authentication. Keep it on loopback.
 
-- PostgreSQL 18 with the already verified `hospitality_demand` database and
-  `hospitality_analytics` schema.
-- Python 3.14.2 (the existing project environment).
-- PowerShell on Windows to use the convenience launch script.
+## Evidence
 
-Python packages are listed in [requirements.txt](requirements.txt).
+[Data dictionary](docs/DATA_DICTIONARY.md) · [ER diagram](docs/ER_DIAGRAM.md) · [Original SQL](sql/analysis/README.md) · [Findings](docs/BUSINESS_INSIGHTS.md) · [Migration](docs/MIGRATION.md) · [Testing](reports/HOSPITALITYIQ_TESTING.md) · [Screenshots](screenshots)
 
-## Run locally (PowerShell)
+Class A accounts for 80.1690% of completed revenue across 34 products. Review replenishment for high-contribution items alongside the 600 stock-out days. Only 35 observations ended with zero stock. Month-one retention was 40.4858% among eligible cohorts.
 
-From the project root:
+~~~powershell
+.\.venv\Scripts\python -m pytest -q
+cd frontend
+npm.cmd test
+npm.cmd run build
+npm.cmd run e2e
+~~~
 
-```powershell
-py -3.14 -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-For **Offline demonstration**, launch without configuring PostgreSQL:
-
-```powershell
-.\run_dashboard.ps1
-```
-
-Open `http://localhost:8501`. The default selected source is Offline
-demonstration; choose **Live PostgreSQL** in the sidebar only when valid
-connection variables and the required views are available.
-
-For **Live PostgreSQL**, edit the ignored `.env` file or set these process
-environment variables securely:
-
-```text
-PGHOST=localhost
-PGPORT=5432
-PGUSER=<your PostgreSQL role>
-PGPASSWORD=<your PostgreSQL password>
-PGDATABASE=hospitality_demand
-```
-
-Never commit `.env`, share its contents, or put credentials in scripts or
-tracked configuration. `.gitignore` excludes `.env`. The app rejects any
-`PGDATABASE` other than `hospitality_demand`, verifies access to
-`hospitality_analytics`, and reports connection failures without falling
-back to offline data.
-
-To launch without the helper script:
-
-```powershell
-& .\.venv\Scripts\python.exe -m streamlit run dashboard\app.py --server.address 127.0.0.1 --server.port 8501
-```
-
-To stop the local server, press `Ctrl+C` in the PowerShell window.
-
-## Test
-
-Run the focused Python and Streamlit AppTest suite:
-
-```powershell
-& .\.venv\Scripts\python.exe -m pytest tests -q
-```
-
-The suite covers filters, KPI denominators, partial-month growth handling,
-cohort retention denominator semantics, SQL catalog restrictions, quality
-checks, reconciliation against the saved PostgreSQL exports, and offline
-rendering of all ten pages. It does not substitute for a live PostgreSQL
-connection test when credentials or the database service are unavailable.
-
-## Analytical SQL and actual outputs
-
-The ten approved analysis scripts are in `sql/analysis/`; their actual
-outputs are in `reports/results/`. The [query-results report](reports/QUERY_RESULTS_REPORT.md)
-explains each business question, SQL logic, measured findings, recommended
-actions, assumptions, and limitations. The export validator is
-`scripts/validate_analysis_exports.py`.
-
-The dashboard uses:
-
-- `dashboard/sql/dashboard_views.sql` — previously verified additive
-  read-only views.
-- `dashboard/sql/dashboard_validation.sql` — read-only reconciliation
-  checks.
-- `dashboard/exports/` — retained actual view validation and insight output.
-
-The app's Live mode only reads those views. It does not import, update, or
-delete project records, and it does not write to the original public sample
-tables.
-
-## Project structure
-
-```text
-.env.example
-.gitignore
-requirements.txt
-run_dashboard.ps1
-dashboard/
-  app.py
-  analytics.py
-  config.py
-  context.py
-  data_quality.py
-  data_service.py
-  database.py
-  filters.py
-  query_catalog.py
-  ui.py
-  app_pages/              Ten modular page renderers
-  sql/                    Existing PostgreSQL views and validation
-  documentation/          Architecture, guide, testing, migration audit
-data/
-  raw/                    Six synthetic CSV datasets
-  cleaned/                Regenerable cleaned copies; git-ignored
-docs/                     ER diagram and data dictionary
-reports/                  Project, quality, query, test reports and outputs
-scripts/                  Generation, import, validation, SQL export
-sql/
-  analysis/                Ten individual query files
-tests/                    Analytics, safety, data, and AppTest coverage
-archive/
-  powerbi_dashboard_2026-12-21/  Preserved superseded Power BI assets
-```
-
-Power BI-specific assets were moved to the archive, not permanently deleted.
-The [migration audit](dashboard/documentation/FILE_MIGRATION_AUDIT.md) lists
-deletion candidates; none may be removed without owner approval.
+Browser tests require running services, local Chrome and configured PostgreSQL. Pytest skips live integration without credentials. Historical internship reports and PROGRESS.md describe earlier phases.

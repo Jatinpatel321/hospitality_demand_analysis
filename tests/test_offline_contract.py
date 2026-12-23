@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import pytest
 
-from dashboard.analytics import calculate_kpis, monthly_demand
-from dashboard.context import DashboardContext
-from dashboard.data_quality import run_quality_checks
-from dashboard.data_service import load_dataset, load_offline_result
-from dashboard.filters import DashboardFilters
-from dashboard.app_pages.cohorts import _cohort_columns
+from backend.app.analytics import calculate_kpis, monthly_demand
+from backend.app.context import DashboardContext
+from backend.app.data_quality import run_quality_checks
+from backend.app.data_service import load_dataset, load_offline_result
+from backend.app.filters import DashboardFilters
+from backend.app.cohorts import _cohort_columns
 
 
 def _offline_context() -> DashboardContext:

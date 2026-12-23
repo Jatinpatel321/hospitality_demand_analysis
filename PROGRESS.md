@@ -182,3 +182,12 @@ original `public` sample.
   `reports/results/`.
 - Project-level run, database target, and preservation notes are in
   `README.md`.
+
+## Milestone 7 | 23 December 2026
+Checkpoint and migration recorded in docs/MIGRATION.md. Verified live database and seven views. Retired legacy platforms.
+## Milestone 8 | 23 December 2026
+FastAPI services added. Both modes exercised against the six analytical modules. Class contribution calculated from unrounded revenue.
+## Milestone 9 | 23 December 2026
+React routes, visualizations, controls, exports and tools implemented. Browser verification follows in milestone 10.
+## Milestone 10 | 23 December 2026
+See reports/HOSPITALITYIQ_TESTING.md for benchmark and coverage details. 16 Pytest and 2 Vitest tests passed, production build and Chrome workflow passed, 25 checks passed in each mode. Default API port reserved here. Launcher verified on 8800 with Vite on 5173. Screenshots captured. No publication.

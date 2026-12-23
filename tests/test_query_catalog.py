@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from dashboard.query_catalog import (
+from backend.app.query_catalog import (
     QUERY_CATALOG,
     approved_statements,
     get_query_source,

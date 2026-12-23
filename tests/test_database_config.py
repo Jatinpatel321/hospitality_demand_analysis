@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from dashboard.config import ConfigurationError, get_database_settings
+from backend.app.config import ConfigurationError, get_database_settings
 
 
 def test_live_configuration_rejects_the_separate_database(

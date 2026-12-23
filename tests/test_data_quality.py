@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pandas as pd
 
-from dashboard.context import DashboardContext
-from dashboard.data_quality import run_quality_checks
-from dashboard.filters import DashboardFilters
+from backend.app.context import DashboardContext
+from backend.app.data_quality import run_quality_checks
+from backend.app.filters import DashboardFilters
 
 
 def test_quality_checks_detect_valid_and_invalid_synthetic_contract() -> None:
